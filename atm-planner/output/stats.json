@@ -1,0 +1,51 @@
+{
+  "forecast": {
+    "holdout_MAE_SGD": 5704,
+    "holdout_MAPE_pct": 17.3,
+    "holdout_R2": 0.757,
+    "naive_lag7_MAE_SGD": 8071
+  },
+  "backtest_30d": {
+    "ml": {
+      "scheduled": 1699,
+      "adhoc": 0,
+      "total": 1699,
+      "cashout_incidents": 0,
+      "cashout_hours": 0,
+      "lost_demand": 0.0,
+      "mix": {
+        "P0": 0.6503825779870512,
+        "P1": 0.2477928193054738,
+        "P2": 0.10182460270747498
+      }
+    },
+    "baseline": {
+      "scheduled": 1970,
+      "adhoc": 0,
+      "total": 1970,
+      "cashout_incidents": 0,
+      "cashout_hours": 0,
+      "lost_demand": 0.0,
+      "mix": {
+        "P0": 0.650761421319797,
+        "P1": 0.25076142131979695,
+        "P2": 0.09847715736040609
+      }
+    },
+    "trips_saved": 271,
+    "trips_saved_pct": 13.8,
+    "avg_residual_cleared_ml_SGD": 81654,
+    "avg_residual_cleared_baseline_SGD": 102037
+  },
+  "final_schedule": {
+    "date": "1 Aug 2026",
+    "machines": 350,
+    "trips": 88,
+    "mix": {
+      "P0": 0.648,
+      "P1": 0.25,
+      "P2": 0.102
+    },
+    "trip_cap_ok": true
+  }
+}
