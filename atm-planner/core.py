@@ -37,7 +37,8 @@ FRIENDLY_FEATURE_NAMES = {
     "roll7_mean": "Recent average withdrawals",
     "roll7_std": "How much demand swings day-to-day",
     "dow": "Day of the week", "is_weekend": "Is it a weekend?",
-    "is_payday": "Is it payday?", "capacity": "ATM size (capacity)",
+    "is_payday": "Is it payday?", "is_holiday_eve": "Is it the day before a public holiday?",
+    "capacity": "ATM size (capacity)",
     "loc_code": "Location type (mall, MRT, office...)",
 }
 

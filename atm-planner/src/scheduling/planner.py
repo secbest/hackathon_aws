@@ -77,11 +77,19 @@ def plan_next_day(cash_snapshot_16, fc_today, fc_tomorrow, threshold,
         else:
             schedule[j] = "P2"
 
-    # safety: anything projected to run dry before its window opens gets P0
-    # (may slightly overweight P0 — the mix requirement already favours P0)
-    for j in list(schedule):
-        if urgency[j] < 8 and schedule[j] != "P0":
-            schedule[j] = "P0"
+    # safety: anything projected to run dry before its window opens (P0's
+    # 0000-0800 window) must get P0. Swap with the least-urgent current P0
+    # slot instead of just overwriting, so the 65/25/10 mix is preserved
+    # exactly rather than merely approximated.
+    urgent_not_p0 = [j for j in schedule if urgency[j] < 8 and schedule[j] != "P0"]
+    p0_slots = sorted([j for j in schedule if schedule[j] == "P0"],
+                      key=lambda j: -urgency[j])   # least urgent first
+    for j in urgent_not_p0:
+        swap = next((k for k in p0_slots if urgency[k] >= 8), None)
+        if swap is None:
+            break   # every P0 slot is itself urgent; mix trade-off unavoidable
+        schedule[swap], schedule[j] = schedule[j], schedule[swap]
+        p0_slots.remove(swap)
     return schedule
 
 

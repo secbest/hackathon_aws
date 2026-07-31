@@ -113,7 +113,8 @@ print(f"[backtest {TEST_DAYS}d] ML: {S_ml['total']} trips, {S_ml['cashout_incide
       f"Baseline: {S_b['total']} trips, {S_b['cashout_incidents']} cash-outs")
 
 # ------------------------------------------------- final schedule CSV
-sched_date = DATES[N_DAYS].strftime("%-d %b %Y")
+import os
+sched_date = DATES[N_DAYS].strftime("%#d %b %Y" if os.name == "nt" else "%-d %b %Y")
 rows = []
 for j in range(len(profile)):
     rows.append({"ATM ID": profile["atm_id"].iat[j],

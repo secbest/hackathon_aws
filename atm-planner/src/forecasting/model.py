@@ -13,12 +13,14 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.inspection import permutation_importance
 
+from ..utils.datagen import is_public_holiday
+
 LAGS = [3, 4, 5, 7, 10, 14]   # >= 3: target day is planned T-1 with txn data at T-2
 
 FEATURES = (
     [f"lag_{l}" for l in LAGS]
     + ["roll7_mean", "roll7_std", "dow", "is_weekend", "is_payday",
-       "capacity", "loc_code"]
+       "is_holiday_eve", "capacity", "loc_code"]
 )
 
 
@@ -34,6 +36,7 @@ def build_panel(txn: np.ndarray, profile: pd.DataFrame,
             dow=date.dayofweek,
             is_weekend=int(date.dayofweek >= 5),
             is_payday=int(date.day >= 25 or date.day == 1),
+            is_holiday_eve=int(is_public_holiday(date + pd.Timedelta(days=1))),
         )
         lag_block = {f"lag_{l}": txn[d - l] for l in LAGS}
         roll = txn[d - 9:d - 2]              # only T-2-and-older data
@@ -72,6 +75,7 @@ class DemandForecaster:
             "dow": date.dayofweek,
             "is_weekend": int(date.dayofweek >= 5),
             "is_payday": int(date.day >= 25 or date.day == 1),
+            "is_holiday_eve": int(is_public_holiday(date + pd.Timedelta(days=1))),
             "capacity": profile["capacity"].to_numpy(),
             "loc_code": loc_code,
         })[FEATURES]
